@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anumula SaiKrishna - Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Custom Properties for Cyber-Minimalism Theme */
+    :root {
+      /* Deep Blue/Black Background */
+      --background-color: #0A192F; 
+      /* Slightly Lighter Card Background */
+      --card-color: #112240; 
+      /* Clean Light Text */
+      --text-color: #CCD6F6; 
+      /* Electric Blue Accent (Primary) */
+      --accent-color: #64FFDA; 
+      /* Secondary Link/Hover Color (Light Blue) */
+      --link-color: #8892B0; 
+      /* Heading Color */
+      --heading-color: #E6F1FF; 
+      /* Subtle Shadow/Glow */
+      --shadow-color: rgba(100, 255, 218, 0.15); 
+    }
+
+    /* General Styles */
+    body {
+      /* Changed font to Poppins for readability and Roboto Mono for tech feel */
+      font-family: 'Poppins', sans-serif; 
+      margin: 0;
+      padding: 0;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 25px; /* Added some horizontal padding */
+    }
+
+    /* Links */
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease-in-out;
+    }
+
+    a:hover {
+      color: var(--heading-color);
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      /* Replaced solid background with a gradient for a modern feel */
+      background: linear-gradient(180deg, var(--card-color) 0%, rgba(17, 34, 64, 0) 100%);
+      padding: 80px 0 40px 0;
+      text-align: center;
+      border-bottom: none;
+      box-shadow: none;
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 4rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--heading-color);
+      text-shadow: 0 0 10px var(--shadow-color); /* Added a subtle glow */
+    }
+
+    header p {
+      font-family: 'Roboto Mono', monospace; /* Monospace font for technical/code aesthetic */
+      font-size: 1rem;
+      font-weight: 400;
+      margin-top: 10px;
+      color: var(--link-color);
+      letter-spacing: 1.5px;
+    }
+    
+    .contact-links a {
+        margin: 0 15px;
+        font-size: 0.9rem;
+        color: var(--link-color);
+        transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .contact-links a:hover {
+        color: var(--accent-color);
+        transform: translateY(-2px);
+    }
+
+
+    /* Sections */
+    section {
+      background: var(--card-color);
+      margin: 40px 0;
+      padding: 40px;
+      border-radius: 6px;
+      /* Subtle border and shadow for a 'floating' card effect */
+      box-shadow: 0 8px 30px var(--shadow-color);
+      border-left: 3px solid var(--accent-color);
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    section:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px var(--shadow-color);
+    }
+
+    section h2 {
+      color: var(--accent-color);
+      font-size: 1.8rem;
+      font-weight: 700;
+      /* Replaced solid line with a subtle accent */
+      border-bottom: 2px solid var(--link-color); 
+      padding-bottom: 10px;
+      margin-top: 0;
+      margin-bottom: 30px;
+      display: inline-block;
+    }
+    
+    section h3 {
+      color: var(--heading-color);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 25px;
+      margin-bottom: 5px;
+    }
+    
+    .period {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--link-color);
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    section p {
+      font-size: 1rem;
+      margin: 0 0 10px 0;
+      color: var(--text-color);
+    }
+
+    /* Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .skills-grid span {
+      background-color: var(--background-color);
+      color: var(--accent-color);
+      padding: 12px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+      text-align: center;
+      transition: all 0.3s ease-in-out;
+      border: 1px solid var(--accent-color);
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .skills-grid span:hover {
+      background-color: var(--accent-color);
+      color: var(--background-color);
+      transform: translateY(-2px);
+      box-shadow: 0 0 10px var(--shadow-color);
+    }
+
+    /* Lists */
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+      padding-left: 20px;
+      position: relative;
+    }
+    
+    ul li::before {
+      content: '▹'; /* Changed bullet point for a sharper look */
+      position: absolute;
+      left: 0;
+      color: var(--accent-color);
+      font-weight: bold;
+      font-size: 1.2em;
+      line-height: 1;
+    }
+    
+    .certificate-button {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: 1px solid var(--accent-color);
+      background-color: transparent;
+      color: var(--accent-color) !important;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+    
+    .certificate-button:hover {
+        background-color: rgba(100, 255, 218, 0.1);
+        text-decoration: none;
+    }
+
+    /* Buttons */
+    .resume-button {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: var(--background-color) !important;
+      padding: 15px 30px;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 0 15px var(--shadow-color);
+      margin-top: 20px;
+      margin-bottom: 10px;
+      border: 2px solid var(--accent-color);
+    }
+
+    .resume-button:hover {
+      transform: translateY(-3px);
+      background-color: var(--background-color);
+      color: var(--accent-color) !important;
+      box-shadow: 0 8px 20px var(--shadow-color);
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      background-color: var(--background-color);
+      color: var(--link-color);
+      font-weight: 400;
+      font-size: 0.8rem;
+      margin-top: 30px;
+      border-top: 1px solid var(--card-color);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Anumula Sai Krishna</h1>
+      <p>Civil Engineering Student | AutoCAD & Site Execution Enthusiast</p>
+      <div class="contact-links">
+        <a href="mailto:kittuanumula5@gmail.com">Email</a> |
+        <a href="https://www.linkedin.com/in/saikrishna-anumula" target="_blank">LinkedIn</a> |
+        <a href="https://github.com/Saikrishna-Anumula/" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Hi, I'm Sai Krishna, a passionate and detail-oriented second-year Civil Engineering student at Sasi Institute of Technology & Engineering College.
+        I am driven by a love for hands-on, real-time construction projects and a commitment to continuous technical improvement. My foundational expertise is in **AutoCAD, SketchUp, and MS Office** for documentation and design, complemented by soft skills in **Time Management** and **Adaptability**. I thrive on site tasks that challenge me to grow, particularly in surveying, project documentation, and ensuring quality control.
+      </p>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div>
+        <h3>B.Tech in Civil Engineering (Current)</h3>
+        <p>Sasi Institute of Technology & Engineering , Tadepalligudem</p>
+        <span class="period">2025 - Present</span>
+      </div>
+
+      <div>
+        <h3>Diploma in Civil Engineering</h3>
+        <p>AANM&VVRSR Polytechnic, Gudlavalleru</p>
+        <span class="period">2022 - 2025 | Overall Percentage: 89%</span>
+      </div>
+
+      <div>
+        <h3>APSSC (High School)</h3>
+        <p>Nagarjuna EM TM H S, Chandarlapadu</p>
+        <span class="period">2021 - 2022 | Percentage: 84%</span>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Technical & Soft Skills</h2>
+      <div class="skills-grid">
+        <span>Autocad</span>
+        <span>Sketch Up</span>
+        <span>MS Excel</span>
+        <span>MS Word</span>
+        <span>PowerPoint</span>
+        <span>Time Managment</span>
+        <span>Adaptablity</span>
+        <span>Communication</span>
+        <span>Quick Learning</span>
+      </div>
+    </section>
+
+    <section id="internships">
+      <h2>Internships</h2>
+      <h3>Work Engineer Trainee - PRI Sub-Divison, Nandigama</h3>
+      <span class="period">May 2024 - Nov 2024</span>
+      <ul>
+        <li>Gained hands-on experience in the inspection and analysis of **buildings, roads, and compound wall construction** works within government civil work standards.</li>
+        <li>Acquired practical knowledge of site execution procedures, focusing on **material quality checks** and compliance with engineering guidelines.</li>
+        <li>Contributed to project administration by assisting in the preparation of **site measurements, daily progress reports (DPR)**, and essential documentation.</li>
+        <li>Supported the Work Engineer in field supervision, **surveying, and layout marking**, significantly improving on-site coordination and safety knowledge.</li>
+        <li><a href="https://www.linkedin.com/posts/saikrishna-anumula_civilengineering-industrialtraining-governmentprojects-activity-7397335325309685761-qShd?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGCLRuIBOW5wyMwfTEKrrggdfhLMc6GK7lw" target="_blank" class="certificate-button">View Certificate &raquo;</a></li>
+      </ul>
+    </section>
+    
+    <section id="resume">
+      <h2>Ready to Download?</h2>
+      <p>Access my full resume to see a detailed breakdown of my qualifications and experience.</p>
+      <a href=" " download class="resume-button">Download Full Resume</a>
+    </section>
+
+    <section id="contact">
+      <h2>Get In Touch</h2>
+      <p>I'm currently looking for new opportunities and collaborations. Feel free to reach out via email or connect on social platforms.</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:kittuanumula5@gmail.com">kittuanumula5@gmail.com</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/saikrishna-anumula" target="_blank">linkedin.com/in/saikrishna-anumula</a></li>
+        <li><strong>GitHub:</strong> <a href="https://github.com/Saikrishna-Anumula" target="_blank">github.com/Saikrishna-Anumula</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Designed and Developed by Anumula Saikrishna | &copy; 2025</p>
+     
+    </div>
+  </footer>
+</body>
+</html>
